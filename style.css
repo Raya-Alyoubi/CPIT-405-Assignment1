@@ -1,0 +1,153 @@
+/* ===== Theme ===== */
+:root{
+  --sidebar:#111827;        
+  --sidebar-ink:#e5e7eb;    
+  --sidebar-muted:#9ca3af;
+  --ink:#111827;
+  --muted:#6b7280;
+  --paper:#fff;
+  --sheet:#ffffffcc;        
+  --rule:#e5e7eb;
+  --accent:#2563eb;
+  --accent-2:#0ea5e9;
+}
+
+
+body{
+  margin:0;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:url("https://www.toptal.com/designers/subtlepatterns/uploads/mochaGrunge.png");
+  background-size:300px 300px; background-attachment:fixed;
+  color:var(--ink);
+}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky; top:0; z-index:40;
+  background:#ffffffd6; border-bottom:1px solid var(--rule);
+  backdrop-filter:saturate(120%) blur(6px);
+}
+.header-inner{height:58px; display:flex; align-items:center; justify-content:space-between}
+.container{width:min(1200px,92%); margin:0 auto}
+.brand{font-weight:800}
+.top-nav a{margin-left:14px; font-weight:600; color:var(--ink); text-decoration:none}
+.top-nav a:hover{color:var(--accent)}
+
+/* ===== Layout ===== */
+.layout{display:grid; grid-template-columns: 280px 1fr; gap:22px; padding:18px 0}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  position:sticky; top:74px; align-self:start;
+  background:var(--sidebar); color:var(--sidebar-ink);
+  border-radius:14px; padding:20px 18px; display:flex; flex-direction:column; gap:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.avatar{display:flex; justify-content:center}
+.avatar img,
+.profile-pic{
+  width:120px; aspect-ratio:1/1; border-radius:50%; object-fit:cover;
+  border:3px solid transparent;
+  animation:borderColorChange 5s linear infinite; 
+}
+@keyframes borderColorChange{
+  0%{border-color:#22c55e} 25%{border-color:#3b82f6}
+  50%{border-color:#a855f7} 75%{border-color:#f59e0b} 100%{border-color:#22c55e}
+}
+.side-name{font-weight:800; text-align:center}
+.side-title{font-size:12px; color:var(--sidebar-muted); text-align:center}
+
+.side-nav{display:flex; flex-direction:column; gap:4px; margin-top:6px}
+.side-nav a{
+  color:var(--sidebar-ink); text-decoration:none; padding:8px 10px; border-radius:8px;
+  display:block; transition:background .18s, color .18s, transform .15s;
+}
+.side-nav a:hover{background:#1f2937; color:#c7e0ff; transform: translateX(2px)}
+.side-nav hr{border:0; border-top:1px solid #1f2937; margin:8px 0}
+
+.side-contact{display:flex; flex-direction:column; gap:4px; font-size:13px}
+.side-contact div{color:var(--sidebar-muted)}
+.side-contact a{color:#cfe1ff; text-decoration:none}
+.side-contact a:hover{color:#fff}
+
+.side-social{display:flex; gap:8px; margin-top:6px}
+.social-link{
+  width:34px; height:34px; border-radius:50%; border:1px solid #374151;
+  display:flex; align-items:center; justify-content:center;
+  color:#e5e7eb; font-weight:700;
+  transition: transform .18s, border-color .18s, background .18s, color .18s; 
+}
+.social-link:hover{transform:translateY(-2px); border-color:#60a5fa; background:#1f2937; color:#60a5fa}
+
+/* ===== Content ===== */
+.content{min-width:0}
+.card{
+  background:var(--sheet); border:1px solid var(--rule); border-radius:12px;
+  padding:16px 18px 20px; margin-bottom:16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.06);
+}
+h1,h2{margin:6px 0 10px 0}
+.item{padding:8px 0}
+.item-head{display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+.item h3{margin:0 0 2px 0; font-size:18px}
+.meta{margin:0; color:var(--muted)}
+.dates{white-space:nowrap; font-size:13px; font-weight:700}
+.bullets{margin:8px 0 0 22px}
+.bullets li{margin:4px 0}
+
+
+.about-text{position:relative; line-height:1.7}
+.about-text::first-letter{font-size:150%; font-weight:800; color:var(--accent)}
+.about-text::before{content:""; position:absolute; left:-8px; top:-8px; width:4px; height:28px; background:#dbeafe; border-radius:2px}
+
+/* ===== Tables (Schedule) ===== */
+.table-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden}
+th,td{padding:10px 12px; border-bottom:1px solid var(--rule); text-align:left}
+thead th{background:#f3f6fb; font-weight:800}
+.schedule-table tbody tr:nth-child(odd){background:#fafcff}
+.schedule-table tbody tr:nth-child(even){background:#fff}
+.schedule-table tbody tr:nth-child(odd):hover{background:#eaf2ff}
+.schedule-table tbody tr:nth-child(even):hover{background:#f0f9ff}
+
+/* Courses I Took table */
+.simple-table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden }
+.simple-table th, .simple-table td { padding:10px 12px; border-bottom:1px solid var(--rule); text-align:left }
+.simple-table thead th { background:#f3f6fb; font-weight:800 }
+
+
+.simple-table tbody tr:nth-child(odd)  { background:#fafcff; }
+
+.simple-table tbody tr:nth-child(even) { background:#ffffff; }
+
+
+.simple-table tbody tr:nth-child(odd):hover  { background:#eaf2ff; } 
+.simple-table tbody tr:nth-child(even):hover { background:#f0f9ff; } 
+
+
+.contact-form{display:grid; gap:12px; max-width:720px}
+input[type="text"],input[type="email"],textarea{
+  padding:10px 12px; border:1px solid var(--rule); border-radius:10px; background:#fff; font:inherit
+}
+textarea{resize:vertical}
+fieldset.form-row{border:1px dashed var(--rule); border-radius:10px; padding:10px 12px}
+
+.button{
+  padding:10px 14px; border-radius:10px; border:1px solid var(--accent);
+  background:var(--accent); color:#fff; font-weight:700; cursor:pointer;
+  transition: background-color .3s ease-in-out, transform .15s ease; 
+}
+.button:hover{background:#1e40af; transform: translateY(-1px)}
+
+
+a{color:var(--accent); text-decoration:none; transition: color .2s}
+a:hover{color:var(--accent-2)}
+
+a.fragment{font-weight:700; padding:2px 8px; border:1px dashed var(--accent); border-radius:999px}
+a.fragment:hover{background:#eaf2ff}
+
+
+@media (max-width: 900px){
+  .layout{grid-template-columns: 1fr}
+  .sidebar{order:-1}
+}
